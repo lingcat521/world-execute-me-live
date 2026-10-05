@@ -541,8 +541,12 @@
     if (!q.has('capt')) return;
     runCapture(q.get('capt').split(',').map(parseFloat).filter(function (x) { return !isNaN(x); }));
   }
+  /* 【2026-10-06】原来只等 PV.readyFlag（app.js 的 boot() 里设）。实测有的加载里那个 flag 迟迟不来
+     （window.load 一直不触发那类问题的连带），于是 /want 清单一次都不会去取 —— 加 4 秒兜底：
+     到点照样走 want/capt 流程（runCapture 自己会预热贴图、逐帧画、再把 canvas POST 回来，不依赖播放）。 */
+  var READY0 = Date.now();
   function waitReady() {
-    if (PV.readyFlag) { boot(); return; }
+    if (PV.readyFlag || Date.now() - READY0 > 4000) { boot(); return; }
     setTimeout(waitReady, 200);
   }
   waitReady();
