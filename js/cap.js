@@ -511,18 +511,28 @@
     /* 【2026-10-05】原来这里 `if (!q.has('capt')) return;` —— 正常播放（不带 ?capt=）时**不轮询** ✗，
        于是改了 js 之后页面不会自己换版本，每次都要用户手动刷新。改成常态轮询：
        /stamp 只有本地 serve.py 有（线上 404 -> 静默忽略），指纹一变就 reload。 */
-    var last = null;
+    /* 【2026-10-06】原来「指纹一变就 reload」，一旦某次 /stamp 响应异常（服务器忙时可能拿到空 body）
+       就会 reload -> 更多请求 -> 更多异常 -> **雪崩式重载**（实测把服务器打到 600 req/s）。
+       现在要求**连续两次都不同**、且两次 reload 至少隔 8 秒才真 reload。 */
+    var last = null, diff = 0, lastReload = 0;
     setInterval(function () {
       fetch('/stamp?_=' + Date.now(), { cache: 'no-store' }).then(function (r) {
         if (!r.ok) throw new Error('no stamp');
         return r.text();
       }).then(function (s) {
+        if (!s || !/^[0-9a-f]{6,}$/.test(s)) return;          /* 空/异常响应直接忽略，不当成“变了” */
         if (last === null) { last = s; return; }
-        if (s !== last) { last = s; location.reload(); }
+        if (s === last) { diff = 0; return; }
+        diff++;
+        if (diff >= 2 && Date.now() - lastReload > 8000) { lastReload = Date.now(); location.reload(); }
       }).catch(function () {});
     }, 2000);
   }
   autoReload();
+  /* 【2026-10-06】/want 常态轮询（原来只在页面加载/回前台时问一次）：
+     这样只要页面活着，我把时刻写进 caps/WANT.txt 它就会自己拍，不用 reload、不用手动。
+     每 6 秒问一次，正在拍的时候不问（capAbort 为 false 且不在 capture 里）。 */
+  setInterval(function () { try { if (!PV.hold) wantCapture(); } catch (e) {} }, 6000);
   /* 前后台切换：后台标签页里 rAF 与定时器都会被浏览器冻结 ✗，截屏链注定卡住 ——
      进后台就中止这一轮并把 PV.hold 还回去（别把画面钉死）；回前台立刻重问一次 /want，
      探针（probe=…）是同步的、不用 rAF，所以这一下就能出数，用户只需把页面拿到前台。 */
