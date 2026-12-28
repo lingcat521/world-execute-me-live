@@ -15,7 +15,7 @@ audio/bgm.mp3 随本仓库一起下发，打开即可播放，不需要再自己
 > **音乐版权不属于本仓库的开源许可。**
 > Mili《world.execute(me);》的词曲与录音版权归 ProjectMili 及原权利人所有。
 > 把它放在这里，只是为了这支**非商业同人**作品能直接播放。
-> 它**不适用**本仓库代码的 MIT 许可，也不在 CC BY-NC-SA 4.0 的范围内。
+> 它**不适用**本仓库代码的 MITNC 许可，也不在 CC BY-NC-SA 4.0 的范围内。
 > 本项目与 Mili、DeepSeek 没有从属或合作关系。
 > 若权利人提出要求，会立即移除此文件。
 
@@ -84,10 +84,10 @@ audio/bgm.mp3 随本仓库一起下发，打开即可播放，不需要再自己
 
 ## 署名与许可
 
-- **代码**：**MIT**，见 [LICENSE](LICENSE)。
-  （注意：MIT 只覆盖源码，audio/ 与美术素材不在其中，LICENSE 末尾有单独说明。）
+- **代码**：**MIT + NO CLAUDE License（MITNC-1.0）**，见 [LICENSE](LICENSE)。
+  （注意：MITNC 只覆盖源码，audio/ 与美术素材不在其中，LICENSE 末尾有单独说明。）
 - **原项目**：[MisakaZentai/world-execute-me-dsh-pv](https://github.com/MisakaZentai/world-execute-me-dsh-pv)，代码 MIT
-- **音乐**：Mili - world.execute(me);（词曲与录音版权归 ProjectMili 及原权利人所有，**不适用 MIT**）
+- **音乐**：Mili - world.execute(me);（词曲与录音版权归 ProjectMili 及原权利人所有，**不适用 MITNC**）
 - **角色与美术**：溟月 © 上善无形 / 女仆版 ZipZipPipe / 立绘·表情 dsh-deep-whale, dsh-whale-galgame（CC BY-NC-SA 4.0）
 - **界面**：致敬 DeepSeek Harness（dsh）前端（MIT, Copyright (c) 2026 DeepSeek）
 - **字体**：Space Mono（SIL OFL 1.1）、Anton（SIL OFL 1.1）
